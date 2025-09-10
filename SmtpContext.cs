@@ -149,25 +149,4 @@ namespace SMTP_Server
             body.Append(text);
         }
     }
-    
-    // Voorbeeld van een eerste state (moet je verder zelf invullen)
-    public class WelcomeState : ISmtpState
-    {
-        private readonly SmtpContext context;
-
-        public WelcomeState(SmtpContext context)
-        {
-            this.context = context;
-            context.SendData("220 Welcome to Simple SMTP Server");
-        }
-
-        public void Handle(string input)
-        {
-            // Hier zou de logica voor HELO/EHLO etc. komen
-            if (input.StartsWith("HELO", StringComparison.OrdinalIgnoreCase))
-            {
-                context.SendData("250 Hello " + input.Substring(5));
-            }
-        }
-    }
 }
