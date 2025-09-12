@@ -17,8 +17,6 @@ namespace SMTP_Server.SmtpStateMachine
             // Handle the receiving of the mail body
             // "\r\n.\r\n" should return to the WaitForMailFromState
 
-            // TODO: implement body receiving logic
-            // Example idea:
             if (data == ".")
             {
                 context.SendData("250 OK");

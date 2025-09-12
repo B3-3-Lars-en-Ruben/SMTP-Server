@@ -17,8 +17,6 @@ namespace SMTP_Server.SmtpStateMachine
             // Handle "QUIT" Command
             // Generate "503 Error on invalid input"
 
-            // TODO: Implement command parsing
-            // Example idea:
             if (data.ToUpper().StartsWith("RCPT TO:"))
             {
                 string recipient = data.Substring(8).Trim('<', '>', ' ');
@@ -29,7 +27,7 @@ namespace SMTP_Server.SmtpStateMachine
             else if (data.ToUpper() == "DATA")
             {
                 context.SendData("354 End data with <CR><LF>.<CR><LF>");
-                context.SetNewState(new ReceivingDataState(context));
+                context.SetNewState(new ReceivingDataState(context)); // Go to next state
             }
             else if (data.ToUpper() == "QUIT")
             {
